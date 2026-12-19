@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Edivence</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="splash.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/image-1.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="images/image-1.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+  <!-- Экран загрузки -->
+  <div class="splash" id="splash" role="status" aria-label="Загрузка">
+    <svg class="splash-logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <circle class="ring" cx="27" cy="27" r="16"/>
+      <path class="handle" d="M39 39l16 16"/>
+    </svg>
+    <div class="splash-name">Edivence</div>
+    <p class="mono splash-tag">Картотека расследований</p>
+    <div class="splash-bar"><span></span></div>
+  </div>
+  <script>
+    // Already seen in this session (for example after the camera): skip the intro
+    if (sessionStorage.getItem("edivence-splash")) {
+      document.getElementById("splash").remove();
+    }
+  </script>
+
+  <main class="wrap">
+
+    <div class="brandbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>
+        <span class="mono">Следственный отдел</span>
+      </div>
+      <button class="icon-btn" id="soundBtn" aria-label="Звук"></button>
+    </div>
+
+    <!-- Список дел -->
+    <section id="listView">
+      <header class="top">
+        <div>
+          <h1>Дела</h1>
+          <p id="summary"></p>
+        </div>
+        <button class="btn" id="newCase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Новое дело
+        </button>
+      </header>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Поиск по делам, уликам, людям" aria-label="Поиск">
+        <div class="chips" id="filters"></div>
+      </div>
+
+      <div class="list" id="cases"></div>
+    </section>
+
+    <!-- Страница дела -->
+    <section id="caseView" class="hidden">
+      <button class="back" id="back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        Все дела
+      </button>
+      <div class="case-head" id="caseHead"></div>
+      <div class="tabs" id="tabs"></div>
+      <div id="tabBody"></div>
+    </section>
+
+  </main>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog"></form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="core.js"></script>
+  <script src="views.js"></script>
+  <script src="board.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

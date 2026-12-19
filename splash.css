@@ -1,0 +1,103 @@
+/* ---------- Splash screen ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg);
+  color: var(--accent);
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+.splash.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-logo {
+  width: 88px;
+  height: 88px;
+}
+
+.splash-logo .ring {
+  stroke-dasharray: 101;
+  stroke-dashoffset: 101;
+  animation: draw 0.9s ease-out forwards;
+}
+
+.splash-logo .handle {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw 0.4s ease-out 0.7s forwards;
+}
+
+.splash-name {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  opacity: 0;
+  animation: rise 0.7s ease-out 0.5s forwards;
+}
+
+.splash-tag {
+  margin: 0;
+  opacity: 0;
+  animation: rise 0.7s ease-out 0.8s forwards;
+}
+
+.splash-bar {
+  width: 160px;
+  height: 2px;
+  margin-top: 24px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.splash-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fill 1.7s ease-in-out 0.2s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo .ring,
+  .splash-logo .handle {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
