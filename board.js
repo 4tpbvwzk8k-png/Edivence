@@ -58,8 +58,8 @@ function slot(c) {
   const el = $("board");
   const step = (c.board.nodes.length % 6) * 24;
   return {
-    x: (el ? el.scrollLeft : 0) + 20 + step,
-    y: (el ? el.scrollTop : 0) + 20 + step
+    x: (el ? el.scrollLeft : 0) / zoom + 20 + step,
+    y: (el ? el.scrollTop : 0) / zoom + 20 + step
   };
 }
 
@@ -95,7 +95,7 @@ function renderBoard(c) {
 
   const hint = linkMode
     ? "Режим соединения: нажмите две карточки подряд, чтобы протянуть нить."
-    : "Перетаскивайте карточки. Нажмите на карточку или нить, чтобы выбрать её.";
+    : "Перетаскивайте карточки. Масштаб — кнопками или двумя пальцами. Нажмите на карточку или нить, чтобы выбрать её.";
 
   $("tabBody").innerHTML = `
     <div class="board-tools">
@@ -107,10 +107,21 @@ function renderBoard(c) {
     <p class="board-hint">${hint}</p>
     <div class="board-wrap">
       <div class="board" id="board">
-        <div class="board-canvas" id="canvas" style="width: ${CANVAS_W}px; height: ${CANVAS_H}px">
-          <svg class="board-lines" id="lines"></svg>
-          ${nodes}
+        <div class="board-sizer" id="sizer" style="width: ${CANVAS_W * zoom}px; height: ${CANVAS_H * zoom}px">
+          <div class="board-canvas" id="canvas" style="width: ${CANVAS_W}px; height: ${CANVAS_H}px; transform: scale(${zoom})">
+            <svg class="board-lines" id="lines"></svg>
+            ${nodes}
+          </div>
         </div>
+      </div>
+      <div class="zoom">
+        <button class="zoom-btn" id="zoomOut" aria-label="Отдалить">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="zoom-val" id="zoomFit" aria-label="Вписать всё на экран">${Math.round(zoom * 100)}%</button>
+        <button class="zoom-btn" id="zoomIn" aria-label="Приблизить">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </div>
       ${c.board.nodes.length ? "" : '<div class="board-empty">Доска пуста. Добавьте людей, улики и фото, затем соедините их нитями.</div>'}
     </div>`;
@@ -339,9 +350,11 @@ document.addEventListener("pointerdown", (e) => {
   el.setPointerCapture(e.pointerId);
 
   const move = (ev) => {
-    const dx = ev.clientX - startX;
-    const dy = ev.clientY - startY;
-    if (Math.abs(dx) + Math.abs(dy) > 5) {
+    const rawX = ev.clientX - startX;
+    const rawY = ev.clientY - startY;
+    const dx = rawX / zoom;
+    const dy = rawY / zoom;
+    if (Math.abs(rawX) + Math.abs(rawY) > 5) {
       moved = true;
       el.classList.add("dragging");
     }

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="case.css">
   <link rel="stylesheet" href="board.css">
   <link rel="stylesheet" href="splash.css">
+  <link rel="stylesheet" href="observations.css">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="images/image-1.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="images/image-1.jpg">
@@ -44,16 +45,21 @@
       <button class="icon-btn" id="soundBtn" aria-label="Звук"></button>
     </div>
 
-    <!-- Список дел -->
+    <!-- Список дел и наблюдений -->
     <section id="listView">
+      <div class="modes">
+        <button class="mode active" data-mode="cases">Дела</button>
+        <button class="mode" data-mode="obs">Наблюдения</button>
+      </div>
+
       <header class="top">
         <div>
-          <h1>Дела</h1>
+          <h1 id="listTitle">Дела</h1>
           <p id="summary"></p>
         </div>
         <button class="btn" id="newCase">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          Новое дело
+          <span id="newCaseLabel">Новое дело</span>
         </button>
       </header>
 
@@ -89,6 +95,8 @@
   <script src="core.js"></script>
   <script src="views.js"></script>
   <script src="board.js"></script>
+  <script src="zoom.js"></script>
+  <script src="observations.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

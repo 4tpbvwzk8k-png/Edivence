@@ -38,6 +38,9 @@ function renderStats() {
 }
 
 function renderList() {
+  renderModes();
+  if (mode === "obs") return renderObservations();
+
   $("summary").textContent = cases.length
     ? "Все расследования в одном месте"
     : "Здесь появятся ваши расследования";

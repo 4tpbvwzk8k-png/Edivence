@@ -345,7 +345,7 @@ function sortItemsBy(items) {
 }
 
 // ---------- Events ----------
-$("newCase").onclick = () => caseForm(null);
+$("newCase").onclick = () => (mode === "obs" ? obsForm(null) : caseForm(null));
 $("soundBtn").onclick = toggleSound;
 
 $("back").onclick = () => {
@@ -373,6 +373,14 @@ document.addEventListener("click", (e) => {
     sound.click();
     tab = target.dataset.tab;
     renderCase();
+  } else if (target.dataset.mode) {
+    setMode(target.dataset.mode);
+  } else if (target.dataset.obs) {
+    obsForm(observations.find((o) => o.id === target.dataset.obs));
+  } else if (target.dataset.obscat) {
+    sound.click();
+    obsFilter = target.dataset.obscat;
+    renderList();
   } else if (target.dataset.evcat) {
     sound.click();
     evFilter = target.dataset.evcat;
@@ -416,7 +424,12 @@ function restoreSession() {
   }
   if (!draft) return;
 
-  if (draft.kind === "case") {
+  if (draft.kind === "obs") {
+    const existing = observations.find((o) => o.id === draft.id) || null;
+    if (draft.id && !existing) return;
+    setMode("obs");
+    obsForm(existing, draft.values);
+  } else if (draft.kind === "case") {
     const existing = cases.find((c) => c.id === draft.id) || null;
     if (draft.id && !existing) return;
     caseForm(existing, draft.values);

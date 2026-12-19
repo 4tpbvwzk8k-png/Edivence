@@ -249,10 +249,19 @@
   background: #15161a;
   overflow: auto;
   overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+}
+
+.board-sizer {
+  position: relative;
+  overflow: hidden;
 }
 
 .board-canvas {
-  position: relative;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
   width: 1400px;
   height: 1000px;
   background-image: radial-gradient(var(--line) 1px, transparent 1px);

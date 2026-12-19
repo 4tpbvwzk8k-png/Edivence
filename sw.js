@@ -1,5 +1,5 @@
 // Service worker: caches the app so it works without internet
-const CACHE = "edivence-v3";
+const CACHE = "edivence-v4";
 
 const FILES = [
   "./",
@@ -8,9 +8,12 @@ const FILES = [
   "case.css",
   "board.css",
   "splash.css",
+  "observations.css",
   "core.js",
   "views.js",
   "board.js",
+  "zoom.js",
+  "observations.js",
   "script.js",
   "manifest.webmanifest",
   "icon.svg",
